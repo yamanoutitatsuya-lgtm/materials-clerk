@@ -24,6 +24,7 @@ h1,h2,h3{font-weight:500;line-height:1.4;text-wrap:balance;margin:0;letter-spaci
 a{color:inherit}a:focus-visible,summary:focus-visible{outline:1px solid var(--glow);outline-offset:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 section{padding:76px 0;border-top:1px solid var(--line)}
+.home>section:nth-of-type(odd){background:#0a0e11}
 .eye{font-family:var(--en);font-size:.66rem;letter-spacing:.34em;color:var(--sub);display:block;margin-bottom:14px}
 h2{font-size:clamp(1.4rem,4.4vw,1.9rem);margin-bottom:34px}
 .btn{display:inline-block;font-weight:500;text-decoration:none;padding:14px 30px;border-radius:999px;font-size:.98rem;letter-spacing:.06em;background:var(--ink);color:#050607;transition:box-shadow .3s}
@@ -191,10 +192,10 @@ header{padding:22px 0;position:relative}
 
 <div class="home">
 <style>
-.woes{display:grid;gap:0;padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
-@media(min-width:760px){.woes{grid-template-columns:1fr 1fr;column-gap:48px}}
-.woes li{padding:18px 0 18px 26px;border-bottom:1px solid var(--line);position:relative;color:#cfd6da}
-.woes li::before{content:"";position:absolute;left:2px;top:1.75em;width:10px;height:1px;background:var(--glow)}
+.woes{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+@media(min-width:760px){.woes{grid-template-columns:1fr 1fr;gap:12px}}
+.woes li{padding:16px 18px 16px 38px;background:#11171c;border:1px solid var(--line);border-radius:8px;position:relative;color:#cfd6da}
+.woes li::before{content:"";position:absolute;left:16px;top:1.85em;width:10px;height:1px;background:var(--glow)}
 </style>
 <section><div class="wrap">
   <span class="eye">01 — PROBLEM</span>
@@ -286,7 +287,7 @@ header{padding:22px 0;position:relative}
 
 <style>
 .os{display:grid;gap:18px}@media(min-width:760px){.os{grid-template-columns:1fr 1fr}}
-.os article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px 26px;position:relative;overflow:hidden}
+.os article{background:#11171c;border:1px solid var(--line);border-radius:6px;padding:28px 26px;position:relative;overflow:hidden}
 .os article::before{content:"";position:absolute;left:0;top:0;width:64px;height:1px;background:var(--glow);box-shadow:0 0 12px var(--glow)}
 .os h3{font-family:var(--en);font-size:.95rem;letter-spacing:.2em;margin-bottom:4px}.os small{color:var(--sub)}
 .os ol{margin:16px 0 0;padding-left:1.3em;color:#cfd6da;font-size:.94rem}.os code{font-size:.8rem;color:var(--glow);word-break:break-all}
@@ -361,14 +362,14 @@ details p{margin:12px 0 0;color:var(--sub);font-size:.94rem;max-width:44em}
 body:has(.cmp:target) .home{display:none}
 .back{font-size:.84rem;color:var(--sub);text-decoration:none}.back:hover{color:var(--ink)}
 .cmp h1{font-size:clamp(1.7rem,6vw,2.7rem);font-weight:300;letter-spacing:.06em;margin:26px 0 18px}
-.cmp .lead{margin-bottom:44px}
-.vs{border-top:1px solid var(--line)}
-.vs>div{display:grid;gap:8px 28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.cmp .lead{margin-bottom:44px;background:#0b0f12;border-left:2px solid var(--glow);padding:16px 18px;border-radius:0 8px 8px 0;max-width:40em;color:#b4bec4}
+.vs{border-top:1px solid var(--line);padding-top:8px}
+.vs>div{display:grid;gap:10px 16px;padding:18px 0;align-items:stretch}
 @media(min-width:760px){.vs>div{grid-template-columns:150px 1fr 1fr}}
-.vs h3{font-size:.95rem;color:var(--ink)}
-.vs p{margin:0;font-size:.93rem;color:var(--sub)}
+.vs h3{font-size:.98rem;color:var(--ink);align-self:center}
+.vs p{margin:0;font-size:.93rem;color:#b4bec4;background:#10151a;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
 .vs p b{display:block;font-family:var(--en);font-weight:400;font-size:.56rem;letter-spacing:.24em;margin-bottom:4px}
-.vs p.mc{color:var(--ink);padding-left:14px;border-left:1px solid var(--glow)}.vs p.mc b{color:var(--glow)}
+.vs p.mc{color:var(--ink);background:linear-gradient(160deg,rgba(155,232,255,.16),rgba(155,232,255,.05));border:1px solid rgba(155,232,255,.42);box-shadow:0 0 22px rgba(155,232,255,.08)}.vs p.mc b{color:var(--glow)}
 .fit{display:grid;gap:16px;margin-top:20px}@media(min-width:760px){.fit{grid-template-columns:1fr 1fr}}
 .fit ul{margin:10px 0 0;padding-left:1.2em;color:#cfd6da;font-size:.93rem}
 .sub2{font-size:1.25rem;margin:64px 0 6px}
