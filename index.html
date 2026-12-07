@@ -229,6 +229,16 @@ header{padding:22px 0;position:relative}
 @keyframes fan{0%,20%,100%{transform:none}48%,72%{transform:translateX(var(--x)) rotate(var(--r))}}
 .scan{animation:scan 3.2s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(56px)}}
 .blink{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.ai .aihead{display:grid;gap:4px}@media(min-width:760px){.ai .aihead{grid-template-columns:260px 1fr;gap:34px;align-items:center}.ai .aihead .viz{margin-bottom:0}}
+.aisteps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}@media(min-width:760px){.aisteps{grid-template-columns:repeat(4,1fr);gap:12px}}
+.aisteps li{background:#11171c;border:1px solid var(--line);border-radius:8px;padding:16px 16px 18px}
+.aisteps b{font-family:var(--en);font-weight:400;font-size:.58rem;letter-spacing:.24em;color:var(--glow)}
+.aisteps h4{margin:4px 0 6px;font-size:1rem;font-weight:500;color:var(--ink)}
+.aisteps h4 i{font-style:normal;font-size:.62rem;letter-spacing:.08em;color:var(--glow);border:1px solid rgba(155,232,255,.42);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.aisteps p{font-size:.88rem}
+.cell .ainote{margin-top:14px;font-size:.8rem}
+.viz .scan{animation:scan 3.2s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.viz .scan{animation:none}}
 .quote{display:grid;gap:10px;align-items:center}@media(min-width:760px){.quote{grid-template-columns:auto 1fr;gap:34px}}
 .quote h3{margin:0}
 </style>
@@ -248,19 +258,19 @@ header{padding:22px 0;position:relative}
       <p>紙の書類と同じように、メモを貼り、確認済みの印を押せます。</p>
       <div class="eg"><b>FOR EXAMPLE</b>確認した日に日付印、あとで聞きたい所に付箋。</div>
     </div>
-    <div class="cell c2">
+    <div class="cell c3">
       <div class="viz"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="14" y="16" width="132" height="26" rx="13"/><circle cx="32" cy="29" r="6"/><path d="M36.500 33.500l5 5"/><path class="blink" d="M52 22v14"/><rect class="on" x="14" y="62" width="44" height="20" rx="10"/><rect class="dim" x="64" y="62" width="38" height="20" rx="10"/><rect class="dim" x="108" y="62" width="38" height="20" rx="10"/></svg></div>
       <span class="no">03</span><h3>タグ・検索</h3>
       <p>タグを付けて分類し、あとから探せます。</p>
       <div class="eg"><b>FOR EXAMPLE</b>「2026年度」「未確認」のタグで絞り込む。</div>
     </div>
-    <div class="cell c2">
+    <div class="cell c3">
       <div class="viz"><svg viewBox="0 0 140 110" aria-hidden="true"><rect class="dim" x="38" y="8" width="64" height="74" rx="2"/><path class="dim" d="M50 26h40M50 38h40M50 50h40M50 62h24"/><path class="scan" d="M30 18h80"/><path d="M22 92h96M22 92v8h96v-8"/></svg></div>
       <span class="no">04</span><h3>取り込み</h3>
       <p>パソコンの中の書類のほか、スキャナーや印刷からも書類棚に入れられます。</p>
       <div class="eg"><b>FOR EXAMPLE</b>スキャンした紙の書類を、そのまま書類棚へ。</div>
     </div>
-    <div class="cell c2">
+    <div class="cell c3">
       <div class="viz"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="dim" d="M100 55L32 22M100 55L168 22M100 55L32 88M100 55L168 88"/><rect class="on" x="88" y="41" width="24" height="28" rx="2"/><circle cx="32" cy="22" r="5"/><circle cx="168" cy="22" r="5"/><circle cx="32" cy="88" r="5"/><circle cx="168" cy="88" r="5"/><text x="42" y="25">ICLOUD</text><text x="118" y="14">GOOGLE</text><text x="42" y="91">DROPBOX</text><text x="116" y="103">ONEDRIVE</text></svg></div>
       <span class="no">05</span><h3>保存先を選べる</h3>
       <p>iCloud Drive、Google ドライブ、Dropbox、OneDrive、またはパソコンの中だけ。普段の保存先をそのまま使えます。</p>
@@ -271,11 +281,22 @@ header{padding:22px 0;position:relative}
       <p>会計ソフトや Notion に書き出せます。</p>
       <div class="eg"><b>FOR EXAMPLE</b>整理した書類の情報を、次の作業へそのまま渡す。</div>
     </div>
-    <div class="cell c3">
-      <div class="viz"><svg viewBox="0 0 220 110" aria-hidden="true"><rect class="dim" x="20" y="18" width="52" height="72" rx="2"/><path class="dim" d="M32 36h28M32 48h28M32 60h16"/><path d="M96 26l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><rect class="on" x="88" y="70" width="112" height="22" rx="11"/><path d="M100 81h58"/><path class="blink" d="M164 75v12"/></svg></div>
-      <span class="no">07 — BETA</span><h3>AIの手伝い</h3>
-      <p>書類の名前の提案、項目の読み取り、内容への質問ができます。デモ版では試験中の機能で、書類によってはうまく動かないことがあります。</p>
-      <div class="eg"><b>FOR EXAMPLE</b>「scan_0012.pdf」のような名前に、中身に合った名前を提案。</div>
+    <div class="cell c6 ai">
+      <div class="aihead">
+        <div class="viz"><svg viewBox="0 0 220 110" aria-hidden="true"><rect class="dim" x="14" y="26" width="40" height="54" rx="2"/><rect class="dim" x="22" y="20" width="40" height="54" rx="2"/><rect class="on" x="30" y="14" width="40" height="54" rx="2"/><path d="M38 28h24M38 38h24M38 48h14"/><path class="scan" d="M26 22h48"/><path d="M96 43l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="dim" d="M116 59h16M132 59V23h10M132 59v-12h10M132 59v12h10M132 59v36h10"/><rect class="on" x="142" y="14" width="62" height="18" rx="9"/><rect class="on" x="142" y="38" width="62" height="18" rx="9"/><rect class="on" x="142" y="62" width="62" height="18" rx="9"/><rect class="dim" x="142" y="86" width="62" height="18" rx="9"/><text x="163" y="26">精査</text><text x="163" y="50">監査</text><text x="163" y="74">探索</text><text x="163" y="98">収集</text></svg></div>
+        <div>
+          <span class="no">07 — BETA</span><h3>AIが資料を自動で調べる</h3>
+          <p>書類を1枚ずつ開いて確かめる作業を、AIに任せるための機能です。束ねた資料をAIが読み、中身の確認から、足りない資料を探して集めるところまでを自動で進めます。</p>
+        </div>
+      </div>
+      <ol class="aisteps">
+        <li><b>01</b><h4>精査</h4><p>書類の中身を読み取り、日付・金額・取引先などを拾い出します。読みにくい箇所や記載の抜けを知らせます。</p></li>
+        <li><b>02</b><h4>監査</h4><p>書類どうしを突き合わせ、金額や日付の食い違い、重複、足りない書類を一覧にします。</p></li>
+        <li><b>03</b><h4>探索</h4><p>束やフォルダをまたいで、必要な書類を中身から探し出します。ファイル名を覚えている必要はありません。</p></li>
+        <li><b>04</b><h4>資料収集 <i>開発中</i></h4><p>必要な資料を探し、1つの束にまとめます。</p></li>
+      </ol>
+      <div class="eg"><b>FOR EXAMPLE</b>「この取引の資料がそろっているか確認して」と頼むと、関係する書類を集めて突き合わせ、足りないものを知らせる。</div>
+      <p class="ainote">試験中の機能です。デモ版で試せるのは一部で、書類によってはうまく動かないことがあります。AIの結果は、最後にご自身で確認してください。</p>
     </div>
     <div class="cell c6 quote">
       <div><span class="no">08</span><h3>会計の現場から</h3></div>
@@ -395,7 +416,7 @@ body:has(.cmp:target) .home{display:none}
   </div>
   <h2 class="sub2">Materials Clerk にあるもの</h2>
   <div class="vs">
-    <div><h3>AIの手伝い</h3><p class="mc" style="grid-column:2/-1">書類の名前の提案、項目の読み取り、内容への質問ができます。デモ版では試験中の機能です。</p></div>
+    <div><h3>AIによる自動確認</h3><p class="mc" style="grid-column:2/-1">AIが資料を読み、精査・監査・探索まで自動で進めます。資料収集は開発中です。いずれも試験中の機能で、デモ版で試せるのは一部です。</p></div>
     <div><h3>書き出し</h3><p class="mc" style="grid-column:2/-1">会計ソフトや Notion に書き出せます。</p></div>
     <div><h3>会計の現場発</h3><p class="mc" style="grid-column:2/-1">会計の仕事で毎日書類を扱う開発者が、現場で実際に行う手順をもとに作っています。</p></div>
   </div>
