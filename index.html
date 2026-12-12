@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTSNKF9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materials Clerk 公式サイト</title>
@@ -350,6 +356,7 @@ header{padding:22px 0;position:relative}
       <li>書類の中身や名前を、開発者が受け取ることはありません。</li>
       <li>新しい版が出ているかを確かめるため、起動時に配布ページへ版の番号だけを問い合わせます。</li>
       <li>利用条件は、初めて開いたときと、アプリの「ヘルプ」→「利用条件とライセンス」で読めます。</li>
+      <li>この公式サイトでは、訪問数やボタンが押された回数を知るために Google アナリティクスを使っています。Cookie を使いますが、お名前やメールアドレスは集めません。</li>
     </ul></div>
   </div>
 </div></section>
@@ -469,6 +476,11 @@ footer b{font-family:var(--en);font-weight:400;letter-spacing:.24em;font-size:.6
 function show(n){i=n;sc.forEach(function(e,k){e.classList.toggle('on',k===n)});tb.forEach(function(e,k){e.classList.toggle('on',k===n);e.setAttribute('aria-pressed',k===n)})}
 function auto(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){show((i+1)%sc.length)},9000)}
 tb.forEach(function(b,k){b.addEventListener('click',function(){show(k);auto()})});auto()})();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',n='';
+if(h.indexOf('/releases/')>-1)n='demo_download_click';else if(h.indexOf('forms.gle')>-1)n='notify_signup_click';else if(h.indexOf('/viewform')>-1)n='feedback_form_click';else if(h.indexOf('mailto:')===0)n='contact_mail_click';
+if(n)gtag('event',n,{link_text:(a.textContent||'').trim().slice(0,40)});});
 </script>
 </body>
 </html>
